@@ -1,9 +1,9 @@
 import express from 'express'
 import { auth } from './auth.ts'
 import { handleError } from './errors.ts'
-import type { DatabaseSync } from 'node:sqlite'
+import type { Db } from 'mongodb'
 
-export function createApp(db: DatabaseSync, now = Date.now) {
+export function createApp(db: Db, now = Date.now) {
   const app = express()
   app.use(express.json({ limit: '32kb' }))
   app.use('/api', auth(db, now))

@@ -1,24 +1,17 @@
-import { DatabaseSync } from 'node:sqlite'
-import { mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { MongoClient } from 'mongodb'
 
-export function openDatabase(path = process.env.DB_PATH || 'data/tickets.sqlite') {
-  mkdirSync(dirname(path), { recursive: true })
-  const db = new DatabaseSync(path)
-  db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;')
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS users (
-      id INTEGER PRIMARY KEY,
-      name TEXT NOT NULL,
-      email TEXT NOT NULL UNIQUE,
-      password_hash TEXT NOT NULL,
-      role TEXT NOT NULL DEFAULT 'user' CHECK(role IN ('admin','user'))
-    ) STRICT;
-    CREATE TABLE IF NOT EXISTS sessions (
-      token_hash TEXT PRIMARY KEY,
-      user_id INTEGER NOT NULL REFERENCES users(id),
-      expires_at INTEGER NOT NULL
-    ) STRICT;
-  `)
-  return db
+export const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27018/?replicaSet=encore'
+
+export async function openDatabase(name = process.env.DB_NAME || 'encore') {
+  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 5000 })
+  try {
+    await client.connect()
+    const db = client.db(name)
+    await db.collection('users').createIndex({ email: 1 }, { unique: true })
+    await db.collection('sessions').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 })
+    return db
+  } catch (error) {
+    await client.close()
+    throw error
+  }
 }
