@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="460" viewBox="0 0 800 460" fill="none">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 48V0H48" stroke="#6d76d4" stroke-width="1.5"/>
+      <path d="M0 4V0H4M44 0H48V4M0 44V48H4M44 48H48V44" stroke="#99c5fe" stroke-width="2"/>
+    </pattern>
+    <pattern id="dot" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <circle cx="4" cy="4" r="2.3" fill="#27299d"/>
+    </pattern>
+    <path id="foil" d="M-64-210Q138-221 130-63C128 31-112-63-147-148Q-165-194-64-210Z" fill="#11194f" stroke-width="3.2"/>
+    <g id="ribs">
+      <use xlink:href="#foil" stroke="#3b49fb"/>
+      <use xlink:href="#foil" transform="rotate(6)" stroke="#3b55ff"/>
+      <use xlink:href="#foil" transform="rotate(12)" stroke="#356eff"/>
+      <use xlink:href="#foil" transform="rotate(18)" stroke="#3887ff"/>
+      <use xlink:href="#foil" transform="rotate(24)" stroke="#359cfa"/>
+      <use xlink:href="#foil" transform="rotate(30)" stroke="#34affe"/>
+      <use xlink:href="#foil" transform="rotate(36)" stroke="#39bedf"/>
+      <use xlink:href="#foil" transform="rotate(42)" stroke="#35d2cc"/>
+      <use xlink:href="#foil" transform="rotate(48)" stroke="#3adcbf"/>
+      <use xlink:href="#foil" transform="rotate(54)" stroke="#44ebaf"/>
+      <use xlink:href="#foil" transform="rotate(60)" stroke="#55fca5"/>
+      <use xlink:href="#foil" transform="rotate(66)" stroke="#66ffa2"/>
+      <use xlink:href="#foil" transform="rotate(72)" stroke="#8cffae"/>
+      <use xlink:href="#foil" transform="rotate(78)" stroke="#b8ffc0"/>
+      <use xlink:href="#foil" transform="rotate(84)" stroke="#ebffe3"/>
+    </g>
+    <g id="star" stroke-width="4" stroke="#d8ffac">
+      <path d="M-27 0H27M0-27V27M-19-19 19 19M19-19-19 19"/>
+    </g>
+    <clipPath id="upper"><path d="M-250-260H255V0H-250Z"/></clipPath>
+  </defs>
+  <path fill="#11194f" d="M0 0H800V460H0Z"/>
+  <path fill="url(#grid)" opacity=".74" d="M0 0H800V460H0Z"/>
+  <circle cx="20" cy="430" r="192" fill="#4146f8"/>
+  <circle cx="780" cy="30" r="192" fill="#4146f8"/>
+  <circle cx="4" cy="470" r="184" fill="url(#dot)"/>
+  <circle cx="796" cy="-10" r="184" fill="url(#dot)"/>
+  <g transform="translate(400 230) rotate(-18)">
+    <ellipse rx="389" ry="126" stroke="#74eeae" stroke-width="2.3"/>
+    <ellipse rx="369" ry="118" stroke="#74eeae" stroke-width="2.3"/>
+    <circle cx="-336" cy="56" r="15" fill="#91ffa4"/>
+    <circle cx="314" cy="-74" r="11" fill="#91ffa4"/>
+    <g transform="scale(1.29 .81)">
+      <use xlink:href="#ribs"/>
+      <use xlink:href="#ribs" transform="rotate(90)"/>
+      <use xlink:href="#ribs" transform="rotate(180)"/>
+      <use xlink:href="#ribs" transform="rotate(270)"/>
+      <g clip-path="url(#upper)">
+        <use xlink:href="#ribs"/>
+        <use xlink:href="#ribs" transform="rotate(90)"/>
+      </g>
+    </g>
+    <circle r="35" fill="#fd7540"/>
+    <circle r="24" cy="-4" cx="6" fill="#ffbd53"/>
+    <circle cx="13" cy="-12" r="9" fill="#fff9e2"/>
+  </g>
+  <use xlink:href="#star" transform="translate(115 115)"/>
+  <use xlink:href="#star" transform="translate(65 166) scale(.54)"/>
+  <use xlink:href="#star" transform="translate(684 341) scale(1.2)"/>
+  <use xlink:href="#star" transform="translate(733 292) scale(.65)"/>
+  <path d="M6 70Q62 26 69-16M786 406Q751 412 737 489" stroke="#61ffb0" stroke-width="29"/>
+</svg>

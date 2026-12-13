@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="460" viewBox="0 0 800 460" fill="#143f47">
+  <defs>
+    <pattern id="clay" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <circle cx="2.5" cy="2.5" r="1.35" fill="#813630"/>
+    </pattern>
+    <pattern id="dark" width="6.2" height="6.2" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+      <circle cx="3" cy="3" r="1.58"/>
+    </pattern>
+    <pattern id="sun" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)">
+      <circle cx="2.5" cy="2.5" r="1.4" fill="#ff7d3b"/>
+    </pattern>
+    <g id="motif">
+      <path d="M-20 0Q-20-16 0-16T20 0Q20 16 0 16T-20 0" stroke="#2544a1" stroke-width="5" fill="none"/>
+      <circle r="7" fill="#e56339"/>
+    </g>
+    <path id="leaf" d="M0 0Q-61 14-83-29-29-38 0 0"/>
+    <path id="berry" d="M0 0Q-29-32-8-46 20-38 0 0" fill="#eb5631"/>
+  </defs>
+  <path fill="#86d9ba" d="M0 0H800V460H0Z"/>
+  <path d="M-13 302Q104 220 156 96 192-15 263-13H0ZM800 85Q730 83 716 163T615 315H800Z" fill="#4bb798"/>
+  <path d="M-18 118Q112 167 152-11M-22 129Q120 181 164-16M688 279Q705 240 798 216M685 292Q720 239 805 229M686 305Q733 247 811 242" stroke-width="3.6" stroke="#143f47" fill="none"/>
+  <circle cx="411" cy="219" r="187" fill="#ffd15a"/>
+  <path d="M224 219Q342 342 591 169A187 187 0 0 1 224 219" fill="url(#sun)"/>
+  <path d="M0 311H800V460H0Z" fill="#208578"/>
+  <path d="M0 400 216 311H316L0 440ZM75 460 469 311H565L169 460ZM309 460 687 311H800L433 460Z" fill="url(#dark)"/>
+  <ellipse cx="343" cy="359" rx="262" ry="28"/>
+  <ellipse cx="531" cy="403" rx="207" ry="25"/>
+  <!-- Stems inside a tall terracotta amphora -->
+  <path fill="none" stroke="#143f47" stroke-width="6" d="M283 185Q282 98 205 45M306 174Q304 109 400 74M285 151Q277 123 170 108M272 167Q288 133 310 5"/>
+  <use xlink:href="#leaf" transform="translate(286 144) rotate(19)"/>
+  <use xlink:href="#leaf" transform="translate(261 103) rotate(15) scale(1.2 1)"/>
+  <use xlink:href="#leaf" transform="translate(259 99) rotate(61) scale(.85)"/>
+  <use xlink:href="#leaf" transform="translate(295 104) scale(-1 1) rotate(43)"/>
+  <use xlink:href="#leaf" transform="translate(307 147) scale(-1 1) rotate(-20)"/>
+  <use xlink:href="#leaf" transform="translate(342 104) scale(-1 1) rotate(-7)"/>
+  <use xlink:href="#berry" transform="translate(389 80) rotate(44)"/>
+  <use xlink:href="#berry" transform="translate(177 109) rotate(-77)"/>
+  <use xlink:href="#berry" transform="translate(211 51) rotate(-55)"/>
+  <path d="M245 187C143 130 110 243 213 279M322 189C404 118 473 229 373 284" stroke="#a93b32" fill="none" stroke-width="27"/>
+  <path d="M245 181C138 122 119 241 213 272M322 182C404 110 468 228 373 277" stroke="#fa6636" fill="none" stroke-width="17"/>
+  <path d="M233 145H334C301 206 398 200 385 271Q379 311 331 340L345 355Q285 365 219 355L232 338Q180 302 184 246C190 201 264 207 233 145" fill="#f36939"/>
+  <path d="M248 149H330C298 211 397 200 385 271Q379 311 331 340L345 355Q243 334 259 267 280 194 248 149" fill="url(#clay)"/>
+  <path d="M228 148Q272 136 340 145L335 158Q269 166 233 159Z" fill="#b23e36"/>
+  <path d="M205 224Q283 245 368 215M187 248Q288 274 385 239M192 291Q284 320 372 283" stroke="#ffe9b9" stroke-width="7" fill="none"/>
+  <path d="M190 256Q274 279 385 246L381 267Q281 301 190 277Z" fill="#ffb740"/>
+  <!-- Cobalt glazed jug -->
+  <path d="M589 200C675 153 707 286 608 290" stroke="#1446a4" stroke-width="28" fill="none"/>
+  <path d="M594 200C675 166 680 286 608 290" stroke="#87b8de" stroke-width="6" fill="none"/>
+  <path d="M455 127H590L586 178C584 218 665 230 610 351Q542 374 453 352C394 244 479 214 476 182Q476 145 455 127" fill="#214db5"/>
+  <path d="M509 133H590L586 178C584 218 665 230 610 351Q556 362 521 353C610 273 539 245 542 191Z" fill="url(#dark)"/>
+  <path d="M455 127Q507 106 596 125L582 136Q477 148 455 127" fill="#14264e"/>
+  <path d="M480 143 485 169 507 144 529 172 555 144 571 166 587 141M476 183Q528 194 586 181" fill="none" stroke="#ffedc2" stroke-width="7"/>
+  <path d="M451 243Q458 217 485 202L490 206Q472 222 464 249M444 269 449 251 459 255 455 273Z" fill="#9dbdee"/>
+  <path d="M435 274Q533 292 626 272M436 289Q531 307 626 287" fill="none" stroke="#ffcd55" stroke-width="6"/>
+  <!-- Painted bowl and fruit -->
+  <ellipse cx="381" cy="405" rx="137" ry="18"/>
+  <path d="M257 303Q365 280 507 301 462 339 257 303" fill="#b87542"/>
+  <path d="M257 302Q260 363 332 392L326 402Q379 415 438 402L434 392Q501 370 507 301 412 321 257 302" fill="#fff0c5"/>
+  <path d="M268 328Q387 350 497 326M297 365Q378 388 465 368M332 392Q383 399 434 392" fill="none" stroke="#2446a1" stroke-width="6"/>
+  <use xlink:href="#motif" transform="translate(299 350) skewY(12) scale(.75)"/>
+  <use xlink:href="#motif" transform="translate(338 354) scale(.86)"/>
+  <use xlink:href="#motif" transform="translate(381 356) scale(.91)"/>
+  <use xlink:href="#motif" transform="translate(424 354) scale(.86)"/>
+  <use xlink:href="#motif" transform="translate(462 350) skewY(-12) scale(.75)"/>
+  <path d="M580 376Q595 336 640 350 667 366 681 380 663 383 651 401 603 426 577 388L562 387Z" fill="#ffdc47"/>
+  <path d="M577 386Q632 410 662 368L681 380 660 392Q622 432 577 386" fill="url(#sun)"/>
+  <use xlink:href="#leaf" transform="translate(655 355) scale(-1 1) rotate(7)"/>
+  <use xlink:href="#leaf" transform="translate(646 353) scale(-.85 .85) rotate(40)"/>
+</svg>
