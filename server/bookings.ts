@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { ObjectId, type Db, type WithId } from 'mongodb'
+import type { ClientSession, Db, ObjectId, WithId } from 'mongodb'
 import type { Booking } from '../shared/types.ts'
 import { AppError } from './errors.ts'
 import { publicEvent, type EventRecord } from './events.ts'
@@ -28,11 +28,14 @@ export function bookings(db: Db, now: () => number) {
   const events = db.collection<EventRecord>('events')
   const orders = db.collection<Reservation>('bookings')
 
+  const transact = (change: (session: ClientSession) => Promise<Booking>) =>
+    db.client.withSession(session => session.withTransaction(() => change(session)))
+
   router.post('/events/:id/book', async (req, res) => {
     const eventId = id(req.params.id)
     const tickets = count(req.body?.tickets, 'Tickets')
     // MongoDB retries conflicting transactions. Read the time, price and stock on every attempt.
-    const booking = await db.client.withSession(session => session.withTransaction(async () => {
+    const booking = await transact(async session => {
       const event = await events.findOne({ _id: eventId, archived: { $ne: true } }, { session })
       if (!event) throw new AppError(404, 'Event not found.')
       const bookedAt = new Date(now())
@@ -45,7 +48,7 @@ export function bookings(db: Db, now: () => number) {
       }
       const { insertedId } = await orders.insertOne(order, { session })
       return receipt({ ...order, _id: insertedId }, { ...event, seatsAvailable: event.seatsAvailable - tickets })
-    }))
+    })
     res.status(201).json(booking)
   })
 
@@ -61,7 +64,7 @@ export function bookings(db: Db, now: () => number) {
 
   router.post('/bookings/:id/cancel', async (req, res) => {
     const _id = id(req.params.id)
-    const booking = await db.client.withSession(session => session.withTransaction(async () => {
+    const booking = await transact(async session => {
       const order = await orders.findOne({ _id }, { session })
       if (!order) throw new AppError(404, 'Booking not found.')
       if (!order.userId.equals(res.locals.user._id)) throw new AppError(403, 'You can only cancel your own bookings.')
@@ -73,7 +76,7 @@ export function bookings(db: Db, now: () => number) {
       if (!event) throw new AppError(409, 'Cancellation closes when the event starts.')
       await orders.updateOne({ _id }, { $set: { status: 'cancelled' } }, { session })
       return receipt({ ...order, status: 'cancelled' }, event)
-    }))
+    })
     res.json(booking)
   })
 

@@ -11,9 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --test tests/*.test.ts",
     "coverage": "node --experimental-test-coverage --test-coverage-include=\"server/**/*.ts\" --test tests/*.test.ts",
-    "test:ui": "playwright test",
-    "admin": "node server/admin.ts",
-    "seed": "node server/seed.ts"
+    "test:ui": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.2.8",
