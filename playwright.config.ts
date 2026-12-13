@@ -17,7 +17,7 @@ export default defineConfig({
     screenshot: 'only-on-failure'
   },
   webServer: {
-    command: 'node server/index.ts',
+    command: process.env.TEST_DEV ? 'node server/index.ts --dev' : 'node server/index.ts',
     url: baseURL,
     env: { DB_NAME: process.env.UI_TEST_DB, PORT: '4178' }
   }

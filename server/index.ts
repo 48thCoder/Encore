@@ -5,7 +5,7 @@ import { openDatabase } from './database.ts'
 
 const db = await openDatabase()
 const app = createApp(db)
-const port = Number(process.env.PORT || 3000)
+const port = Number(process.env.PORT || 4317)
 
 if (process.argv.includes('--dev')) {
   const { createServer } = await import('vite')
