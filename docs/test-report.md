@@ -2,13 +2,13 @@
 
 Run on 13 December 2026 on Windows x64 with Node 26.12.1, Python 3.12.16, MongoDB Community 8.0.17 and Playwright 1.56.1 using Chrome.
 
-**20 distinct tests passed.** The three browser tests passed a second time in development mode. The build passed TypeScript checking and Vite bundling.
+**21 distinct tests passed.** The four browser tests passed a second time in development mode. The build passed TypeScript checking and Vite bundling.
 
 | Suite | Passed | Failed |
 | --- | ---: | ---: |
 | Node HTTP integration | 13 | 0 |
 | Python management | 4 | 0 |
-| Chrome end to end | 3 | 0 |
+| Chrome end to end | 4 | 0 |
 
 ## Server coverage and HTTP results
 
@@ -76,18 +76,19 @@ OK
 
 ## Production browser run
 
-Run `npm run build` followed by `npm run test:ui`. The desktop viewport was 1440 × 1000 and the mobile viewport was 390 × 844. The [screenshots](../README.md#screens-in-action) came from the production build.
+Run `npm run build` followed by `npm run test:ui`. The main desktop viewport was 1440 × 1000 and the mobile viewport was 390 × 844. The login test also checked 1024 × 600, 1366 × 650, 1440 × 900 and 1920 × 1080. The [screenshots](../README.md#screens-in-action) came from the production build.
 
 ```text
-Running 3 tests using 1 worker
+Running 4 tests using 1 worker
 
 
-  ok 1 tests\ui.spec.ts:53:1 › discover, search, book two tickets, then cancel and restore the seats (8.5s)
+  ok 1 tests\ui.spec.ts:53:1 › login artwork and form fit the viewport on laptops and desktops (1.9s)
+  ok 2 tests\ui.spec.ts:75:1 › discover, search, book two tickets, then cancel and restore the seats (6.0s)
 
-  ok 2 tests\ui.spec.ts:100:1 › login after promotion and manage events on a narrow screen (4.3s)
-  ok 3 tests\ui.spec.ts:157:1 › an open catalogue disables booking when the featured event starts (2.9s)
+  ok 3 tests\ui.spec.ts:122:1 › login after promotion and manage events on a narrow screen (3.7s)
+  ok 4 tests\ui.spec.ts:179:1 › an open catalogue disables booking when the featured event starts (2.7s)
 
-  3 passed (27.1s)
+  4 passed (21.8s)
 ```
 
 ## Development browser rerun
@@ -95,13 +96,14 @@ Running 3 tests using 1 worker
 Set `TEST_DEV=1` and run `npm run test:ui` to use the Vite middleware. This run also checked that two local development instances can coexist.
 
 ```text
-Running 3 tests using 1 worker
+Running 4 tests using 1 worker
 
 
-  ok 1 tests\ui.spec.ts:53:1 › discover, search, book two tickets, then cancel and restore the seats (5.5s)
+  ok 1 tests\ui.spec.ts:53:1 › login artwork and form fit the viewport on laptops and desktops (1.9s)
+  ok 2 tests\ui.spec.ts:75:1 › discover, search, book two tickets, then cancel and restore the seats (4.0s)
 
-  ok 2 tests\ui.spec.ts:100:1 › login after promotion and manage events on a narrow screen (4.3s)
-  ok 3 tests\ui.spec.ts:157:1 › an open catalogue disables booking when the featured event starts (2.9s)
+  ok 3 tests\ui.spec.ts:122:1 › login after promotion and manage events on a narrow screen (3.9s)
+  ok 4 tests\ui.spec.ts:179:1 › an open catalogue disables booking when the featured event starts (2.7s)
 
-  3 passed (20.8s)
+  4 passed (21.2s)
 ```
