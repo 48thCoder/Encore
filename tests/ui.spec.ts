@@ -85,6 +85,8 @@ test('login after promotion and manage events on a narrow screen', async ({ page
   await page.getByLabel('Password', { exact: true }).fill('a demo password')
   await button(page, 'Sign in').click()
   await button(page, 'Manage').click()
+  await expect(page.getByRole('article')).toHaveCount(7)
+  await screenshot(page, 'manage')
   await button(page, 'Add event').click()
   for (const [label, value] of Object.entries({
     'Event name': 'New show', 'Event code': 'NEW-01', Venue: 'Cafe', Category: 'Music',
@@ -104,4 +106,16 @@ test('login after promotion and manage events on a narrow screen', async ({ page
   await event.getByRole('button', { name: 'Delete' }).click()
   await button(page, 'Delete event').click()
   await expect(event).toHaveCount(0)
+})
+
+test('an open catalogue disables booking when the featured event starts', async ({ page }) => {
+  await page.clock.install()
+  await register(page, 'clock@example.org')
+  const event = await db.collection('events').findOne({ eventCode: 'JAZZ-01' })
+  await expect(button(page, 'Book tickets')).toBeEnabled()
+  await page.clock.setFixedTime(event!.startsAt)
+  await expect(button(page, 'Started')).toBeDisabled()
+  await button(page, 'Comedy').click()
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.getByRole('article')).toContainText('Off Script')
 })

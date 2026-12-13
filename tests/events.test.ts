@@ -46,6 +46,8 @@ test('invalid details and invalid additions never change inventory', async t => 
   }
   await request('PUT', path, 400, { name: '' }, admin)
   await request('PUT', '/events/invalid', 400, { name: 'A' }, admin)
+  await request('POST', path + '/add-seats', 400, { seats: 1_000_000 }, admin)
+  await request('PUT', path, 400, {}, admin)
   assert.deepEqual(await list(), [event])
 })
 

@@ -53,3 +53,14 @@ test('all event and booking routes demand an active token', async t => {
   clock.time += 24 * 60 * 60 * 1000
   await request('GET', '/events', 401, undefined, token)
 })
+
+test('the API returns JSON for malformed input and unknown routes', async t => {
+  const { request, url } = await fixture(t)
+  const malformed = await fetch(url + '/auth/register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{'
+  })
+  assert.equal(malformed.status, 400)
+  assert.match((await malformed.json()).error, /JSON/)
+  const { token } = await request('POST', '/auth/register', 201, credentials)
+  await request('GET', '/unknown', 404, undefined, token)
+})
