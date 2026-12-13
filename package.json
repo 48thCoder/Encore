@@ -2,7 +2,9 @@
   "name": "ticket-kata",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.14.0" },
+  "engines": {
+    "node": ">=24.14.0"
+  },
   "scripts": {
     "dev": "node --watch server/index.ts --dev",
     "start": "node server/index.ts",
@@ -17,6 +19,7 @@
     "@fontsource-variable/dm-sans": "5.2.8",
     "express": "^5.1.0",
     "lucide-react": "0.554.0",
+    "mongodb": "^6.21.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

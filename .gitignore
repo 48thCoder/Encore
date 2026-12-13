@@ -2,7 +2,9 @@ node_modules/
 dist/
 data/
 tmp/
-*.sqlite*
+.tools/
+.venv/
+__pycache__/
 *.bundle
 .env*
 test-results/

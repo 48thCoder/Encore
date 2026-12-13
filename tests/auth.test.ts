@@ -4,23 +4,24 @@ import { openDatabase } from '../server/database.ts'
 import { credentials, fixture } from './fixture.ts'
 
 test('register and log in with normalized email, persistent credentials and distinct tokens', async t => {
-  const { request, file } = await fixture(t)
+  const { request, databaseName } = await fixture(t)
   const { user, token } = await request('POST', '/auth/register', 201, {
     ...credentials, email: '  JO@example.org ', role: 'admin'
   })
-  assert.deepEqual(user, { id: 1, email: credentials.email, name: credentials.name, role: 'user' })
+  assert.match(user.id, /^[a-f0-9]{24}$/)
+  assert.deepEqual(user, { id: user.id, email: credentials.email, name: credentials.name, role: 'user' })
   assert.ok(token.length >= 32)
   const login = await request('POST', '/auth/login', 200, credentials)
   assert.deepEqual(login.user, user)
   assert.notEqual(login.token, token)
-  const secondConnection = openDatabase(file)
+  const secondConnection = await openDatabase(databaseName)
   try {
-    const stored = secondConnection.prepare('SELECT * FROM users').get()!
-    assert.ok(stored.password_hash)
+    const stored = await secondConnection.collection('users').findOne({ email: credentials.email })
+    assert.ok(stored?.passwordHash)
     assert.ok(!JSON.stringify(stored).includes(credentials.password))
-    assert.ok(!JSON.stringify(secondConnection.prepare('SELECT * FROM sessions').all()).includes(token))
+    assert.ok(!JSON.stringify(await secondConnection.collection('sessions').find().toArray()).includes(token))
   } finally {
-    secondConnection.close()
+    await secondConnection.client.close()
   }
 })
 
