@@ -14,7 +14,7 @@ if (process.argv.includes('--dev')) {
   const vite = await createServer({ server: { middlewareMode: true, hmr: { server } } })
   app.use(vite.middlewares)
 } else {
-  app.use(express.static(resolve('dist')))
+  app.use(express.static(resolve('dist'), { dotfiles: 'allow' }))
   app.get('/{*path}', (_req, res) => res.sendFile(resolve('dist/index.html')))
 }
 
