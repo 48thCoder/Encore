@@ -2,8 +2,8 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { BadgeCheck, CalendarRange, ChevronDown, Compass, LogOut, Ticket, X } from 'lucide-react'
 import type { Booking, Session, TicketEvent } from '../shared/types'
 import { api, Brand, currentSession } from './common'
+import { Auth } from './Auth'
 
-const Auth = lazy(() => import('./Auth').then(m => ({ default: m.Auth })))
 const Discover = lazy(() => import('./Discover').then(m => ({ default: m.Discover })))
 const Bookings = lazy(() => import('./Bookings').then(m => ({ default: m.Bookings })))
 const BookingDialog = lazy(() => import('./Bookings').then(m => ({ default: m.BookingDialog })))
@@ -123,7 +123,5 @@ export function App() {
   }, [])
 
   return session ? <Home user={session.user} leave={() => leave(false)}/> :
-    <Suspense fallback={<p className="empty" role="status">Loading…</p>}>
-      <Auth enter={s => { sessionStorage.setItem('encore', JSON.stringify(s)); setSession(s) }} expired={expired}/>
-    </Suspense>
+    <Auth enter={s => { sessionStorage.setItem('encore', JSON.stringify(s)); setSession(s) }} expired={expired}/>
 }
