@@ -18,7 +18,8 @@ if (process.argv.includes('--dev')) {
   app.get('/{*path}', (_req, res) => res.sendFile(resolve('dist/index.html')))
 }
 
-server.listen(port, '127.0.0.1', () => console.log('Encore running at http://127.0.0.1:' + port))
+const host = process.env.HOST || (process.argv.includes('--dev') ? '127.0.0.1' : '0.0.0.0')
+server.listen(port, host, () => console.log(`Encore running at http://${host}:${port}`))
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => server.close(() => db.client.close()))
 }
