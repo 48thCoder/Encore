@@ -1,0 +1,7 @@
+# Encore
+
+> Discover concerts, comedy shows, sports and workshops. Book tickets and manage your bookings with Encore.
+
+## Pages
+
+- [Home](https://encore-g2l6.onrender.com/): Browse upcoming events, book tickets, and manage your bookings.

@@ -33,9 +33,9 @@ export function Auth({ enter, expired }: { enter: (session: Session) => void, ex
         <label className="field mb-5">Email address<input type="email" name="email" placeholder="you@example.com" autoComplete="email" required/></label>
         <div className="field relative">
           <label htmlFor="password">Password</label>
-          <input id="password" name="password" minLength={8} maxLength={256} required type={show ? 'text' : 'password'}
+          <input id="password" name="password" className="pr-11" minLength={8} maxLength={256} required type={show ? 'text' : 'password'}
             autoComplete={create ? 'new-password' : 'current-password'} placeholder={create ? 'At least 8 characters' : 'Enter your password'}/>
-          <button type="button" className="absolute right-3 bottom-3.5 text-[#69696e]" aria-label={show ? 'Hide password' : 'Show password'}
+          <button type="button" className="absolute right-1.5 bottom-1.5 flex size-9 items-center justify-center text-[#69696e]" aria-label={show ? 'Hide password' : 'Show password'}
             onClick={() => setShow(!show)}>{show ? <EyeOff size={19}/> : <Eye size={19}/>}</button>
         </div>
         {error && <p role="alert" className="error mt-4">{error}</p>}

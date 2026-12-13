@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { BadgeCheck, CalendarRange, ChevronDown, Compass, LogOut, Ticket, X } from 'lucide-react'
 import type { Booking, Session, TicketEvent } from '../shared/types'
 import { api, Brand, currentSession } from './common'
-import { Auth } from './Auth'
-import { Discover } from './Discover'
-import { BookingDialog, Bookings } from './Bookings'
-import { Manage } from './Manage'
+
+const Auth = lazy(() => import('./Auth').then(m => ({ default: m.Auth })))
+const Discover = lazy(() => import('./Discover').then(m => ({ default: m.Discover })))
+const Bookings = lazy(() => import('./Bookings').then(m => ({ default: m.Bookings })))
+const BookingDialog = lazy(() => import('./Bookings').then(m => ({ default: m.BookingDialog })))
+const Manage = lazy(() => import('./Manage').then(m => ({ default: m.Manage })))
 
 const pages = { Discover: Compass, 'My bookings': Ticket, Manage: CalendarRange }
 type Page = keyof typeof pages
@@ -94,10 +96,12 @@ function Home({ user, leave }: { user: Session['user'], leave: () => void }) {
         <button onClick={() => setNotice('')} aria-label="Dismiss"><X size={17}/></button></div>}
       {error ? <div className="empty"><p role="alert">{error}</p><button className="link" onClick={() => refresh('')}>Try again</button></div>
         : ready !== page ? <p className="empty" role="status">Loading…</p>
-        : page === 'Discover' ? <Discover events={events} book={setSelected} now={now}/>
-        : page === 'Manage' ? <Manage events={events} refresh={refresh}/>
-        : <Bookings bookings={bookings} now={now} refresh={refresh} discover={() => visit('Discover')}/>}
-      {selected && <BookingDialog event={selected} close={() => setSelected(null)} now={now} refresh={refresh}/>}
+        : <Suspense fallback={<p className="empty" role="status">Loading…</p>}>
+            {page === 'Discover' ? <Discover events={events} book={setSelected} now={now}/>
+              : page === 'Manage' ? <Manage events={events} refresh={refresh}/>
+              : <Bookings bookings={bookings} now={now} refresh={refresh} discover={() => visit('Discover')}/>}
+          </Suspense>}
+      {selected && <Suspense fallback={null}><BookingDialog event={selected} close={() => setSelected(null)} now={now} refresh={refresh}/></Suspense>}
     </main>
   </>
 }
@@ -119,5 +123,7 @@ export function App() {
   }, [])
 
   return session ? <Home user={session.user} leave={() => leave(false)}/> :
-    <Auth enter={s => { sessionStorage.setItem('encore', JSON.stringify(s)); setSession(s) }} expired={expired}/>
+    <Suspense fallback={<p className="empty" role="status">Loading…</p>}>
+      <Auth enter={s => { sessionStorage.setItem('encore', JSON.stringify(s)); setSession(s) }} expired={expired}/>
+    </Suspense>
 }
