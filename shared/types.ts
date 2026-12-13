@@ -20,3 +20,13 @@ export interface TicketEvent {
   ticketPrice: number
   seatsAvailable: number
 }
+
+export interface Booking {
+  id: string
+  event: TicketEvent
+  tickets: number
+  unitPrice: number
+  totalPrice: number
+  bookedAt: string
+  status: 'confirmed' | 'cancelled'
+}

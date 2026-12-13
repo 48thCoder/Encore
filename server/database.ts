@@ -9,6 +9,7 @@ export async function openDatabase(name = process.env.DB_NAME || 'encore') {
     const db = client.db(name)
     await db.collection('events').createIndex({ eventCode: 1 }, { unique: true })
     await db.collection('events').createIndex({ startsAt: 1 })
+    await db.collection('bookings').createIndex({ userId: 1, bookedAt: -1 })
     await db.collection('users').createIndex({ email: 1 }, { unique: true })
     await db.collection('sessions').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 })
     return db
