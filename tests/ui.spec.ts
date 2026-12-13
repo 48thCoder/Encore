@@ -39,6 +39,18 @@ async function register(page: Page, email: string) {
   await expect(page.getByRole('heading', { name: 'Sunset Sessions' })).toBeVisible()
 }
 
+test('login artwork and form fit the viewport on laptops and desktops', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Welcome back' })).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  for (const [width, height] of [[1024, 600], [1366, 650], [1440, 900], [1920, 1080]]) {
+    await page.setViewportSize({ width, height })
+    await expect(page.locator('.auth-art')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.auth form')).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('.auth-art img')).toHaveCSS('object-fit', 'contain')
+  }
+})
+
 test('discover, search, book two tickets, then cancel and restore the seats', async ({ page }) => {
   await register(page, 'maya@example.org')
   await expect(button(page, 'Manage')).toHaveCount(0)
