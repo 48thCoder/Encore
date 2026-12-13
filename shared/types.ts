@@ -9,3 +9,14 @@ export interface Session {
   token: string
   user: User
 }
+
+export interface TicketEvent {
+  id: string
+  name: string
+  venue: string
+  category: string
+  eventCode: string
+  startsAt: string
+  ticketPrice: number
+  seatsAvailable: number
+}
