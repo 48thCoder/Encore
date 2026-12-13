@@ -1,0 +1,107 @@
+import { expect, test, type Page } from '@playwright/test'
+import { execFileSync } from 'node:child_process'
+import { MongoClient } from 'mongodb'
+import { uri } from '../server/database.ts'
+
+const name = process.env.UI_TEST_DB!
+if (!/^encore_ui_[a-f0-9]{32}$/.test(name)) throw new Error('Invalid UI test database')
+const client = new MongoClient(uri)
+const db = client.db(name)
+const python = process.env.PYTHON || (process.platform === 'win32' ? '.venv/Scripts/python.exe' : '.venv/bin/python')
+const manage = (...args: string[]) => execFileSync(python, ['tools/manage.py', ...args], {
+  env: { ...process.env, DB_NAME: name }, windowsHide: true
+})
+
+test.beforeAll(() => { manage('seed') })
+test.afterAll(async () => {
+  await db.dropDatabase()
+  await client.close()
+})
+
+function button(page: Page, name: string) {
+  return page.getByRole('button', { name, exact: true })
+}
+
+async function screenshot(page: Page, label: string) {
+  if (!process.env.CAPTURE) return
+  await page.evaluate(() => document.fonts.ready)
+  await page.screenshot({ path: 'docs/' + label + '.png', animations: 'disabled', fullPage: label === 'discover' })
+}
+
+async function register(page: Page, email: string) {
+  await page.goto('/')
+  if (email.startsWith('maya')) await screenshot(page, 'login')
+  await button(page, 'Create account').click()
+  await page.getByLabel('Full name').fill('Maya Rao')
+  await page.getByLabel('Email address').fill(email)
+  await page.getByLabel('Password', { exact: true }).fill('a demo password')
+  await button(page, 'Create account').click()
+  await expect(page.getByRole('heading', { name: 'Sunset Sessions' })).toBeVisible()
+}
+
+test('discover, search, book two tickets, then cancel and restore the seats', async ({ page }) => {
+  await register(page, 'maya@example.org')
+  await expect(button(page, 'Manage')).toHaveCount(0)
+  await expect(button(page, 'Sold out')).toBeDisabled()
+  await screenshot(page, 'discover')
+  await button(page, 'Next event').click()
+  await expect(page.getByRole('heading', { name: 'Off Script' }).first()).toBeVisible()
+  await button(page, 'Previous event').click()
+  const search = page.getByRole('searchbox')
+  await search.fill('Bengaluru')
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await search.clear()
+  await button(page, 'Filters').click()
+  await page.getByLabel('Venue').fill('Mumbai')
+  await page.getByLabel('Maximum price').fill('500')
+  await button(page, 'Apply filters').click()
+  await expect(page.getByRole('article')).toHaveCount(1)
+  await expect(page.getByText('Off Script', { exact: true })).toBeVisible()
+  await button(page, 'Clear filters').click()
+  await button(page, 'Book tickets').click()
+  await button(page, 'Increase tickets').click()
+  await expect(page.getByRole('dialog')).toContainText('₹1,998')
+  await screenshot(page, 'booking')
+  await button(page, 'Confirm booking').click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await button(page, 'My bookings').click()
+  await expect(page.getByText('Confirmed', { exact: true })).toBeVisible()
+  await screenshot(page, 'history')
+  await button(page, 'Cancel').click()
+  await button(page, 'Cancel booking').click()
+  await expect(page.getByText('Cancelled', { exact: true })).toBeVisible()
+  await expect(button(page, 'Cancel')).toHaveCount(0)
+  expect((await db.collection('events').findOne({ eventCode: 'JAZZ-01' }))?.seatsAvailable).toBe(48)
+})
+
+test('login after promotion and manage events on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await register(page, 'admin@example.org')
+  await screenshot(page, 'mobile')
+  manage('admin', 'admin@example.org')
+  await button(page, 'Account').click()
+  await button(page, 'Sign out').click()
+  await page.getByLabel('Email address').fill('admin@example.org')
+  await page.getByLabel('Password', { exact: true }).fill('a demo password')
+  await button(page, 'Sign in').click()
+  await button(page, 'Manage').click()
+  await button(page, 'Add event').click()
+  for (const [label, value] of Object.entries({
+    'Event name': 'New show', 'Event code': 'NEW-01', Venue: 'Cafe', Category: 'Music',
+    'Date and time': '2038-01-01T18:00', 'Ticket price': '210', 'Available seats': '35'
+  })) await page.getByLabel(label, { exact: true }).fill(value)
+  await button(page, 'Create event').click()
+  const event = page.getByRole('article').filter({ hasText: 'NEW-01' })
+  await event.getByRole('button', { name: 'Edit' }).click()
+  await page.getByLabel('Event name').fill('Updated show')
+  await button(page, 'Save changes').click()
+  await expect(event).toContainText('Updated show')
+  await event.getByRole('button', { name: 'Add seats' }).click()
+  await page.getByLabel('Seats to add').fill('5')
+  await page.getByRole('dialog').getByRole('button', { name: 'Add seats' }).click()
+  await expect(event).toContainText('40 seats')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await event.getByRole('button', { name: 'Delete' }).click()
+  await button(page, 'Delete event').click()
+  await expect(event).toHaveCount(0)
+})
