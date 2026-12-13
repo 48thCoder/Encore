@@ -28,7 +28,6 @@
   <use xlink:href="#spark" transform="translate(650 388) scale(1.32)"/>
   <use xlink:href="#spark" transform="translate(592 403) scale(.52)" fill="#fffcea"/>
   <g transform="translate(376 209) rotate(-19)">
-    <!-- Stand and hinged chrome frame -->
     <path d="M-29 154H29V326H-29Z"/>
     <path fill="#b48bef" d="M-21 160H7V326H-21ZM13 160H19V326H13Z"/>
     <path fill="#fff7dc" d="M-15 160H-7V326H-15Z"/>
@@ -42,7 +41,6 @@
     <circle cx="125" cy="49" r="13" fill="#faa6cc"/>
     <circle cx="125" cy="49" r="7"/>
     <rect x="-144" y="38" width="13" height="19" rx="3" fill="#fffcea"/>
-    <!-- Capsule and grille -->
     <rect x="-105" y="-155" width="210" height="278" rx="66"/>
     <rect x="-98" y="-148" width="193" height="261" rx="58" fill="#c49afa"/>
     <rect x="-98" y="-148" width="167" height="261" rx="58" fill="#ffedbe"/>

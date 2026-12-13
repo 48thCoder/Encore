@@ -34,7 +34,6 @@ export function bookings(db: Db, now: () => number) {
   router.post('/events/:id/book', async (req, res) => {
     const eventId = id(req.params.id)
     const tickets = count(req.body?.tickets, 'Tickets')
-    // MongoDB retries conflicting transactions. Read the time, price and stock on every attempt.
     const booking = await transact(async session => {
       const event = await events.findOne({ _id: eventId, archived: { $ne: true } }, { session })
       if (!event) throw new AppError(404, 'Event not found.')

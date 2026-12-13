@@ -18,7 +18,6 @@
   <path fill="url(#shadow)" d="M0 434 704 34 145 460H0Z"/>
   <path fill="#0e2f9d" d="M290 460 800 146V182L328 460Z"/>
   <g transform="translate(475 204) rotate(-29)">
-    <!-- Long streaks behind the ball -->
     <path d="M-594-73-71-111-59-68ZM-479 55-35 82-57 104ZM-348-7-139-31-45-9Z" fill="#e1fa2a"/>
     <path d="M-392-38-69-72-52-47ZM-446 21-65 11-73 41ZM-252 48-100 49-40 72ZM-354 106-84 117-71 124Z" fill="#f3fff7"/>
     <path d="M-510-101-123-119M-493 41-175 44M-363 73-181 85M-352-18-165-39" stroke="#caff1e" stroke-width="3" fill="none"/>

@@ -31,7 +31,6 @@ function eventDetails(form: FormData, original?: TicketEvent) {
     ticketPrice: Number(form.get('ticketPrice')),
     seatsAvailable: Number(form.get('seatsAvailable')),
   }
-  // Editing the title must not overwrite seats booked while the dialog was open.
   if (!original) return fields
   return Object.fromEntries(Object.entries(fields).filter(([key, value]) =>
     original[key as keyof typeof fields] !== value

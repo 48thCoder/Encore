@@ -16,7 +16,6 @@ HOST = "127.0.0.1:27018"
 LOCAL = f"mongodb://{HOST}/?replicaSet=encore"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Code, name, category, venue, days ahead, local hour, price in rupees, seats.
 EVENTS = [
     ("JAZZ-01", "Sunset Sessions", "Music", "The Piano Man, Delhi", 3, 18, 999, 48),
     ("LAUGH-02", "Off Script", "Comedy", "The Habitat, Mumbai", 5, 20, 499, 8),
@@ -57,7 +56,6 @@ def promote(db, email):
 
 
 def initialize_local(admin, pid):
-    # Another process may already own the port. Never reconfigure it.
     if admin.command("serverStatus")["pid"] != pid:
         raise RuntimeError(f"Another MongoDB process is using {HOST}.")
     hello = admin.command("hello")
@@ -98,7 +96,6 @@ def start_local():
         if process.returncode:
             raise RuntimeError("MongoDB exited. Check data/mongod.log.")
     except KeyboardInterrupt:
-        # The foreground mongod receives the same Ctrl+C and flushes its journal.
         print("Stopping MongoDB...")
         process.wait(timeout=30)
     finally:

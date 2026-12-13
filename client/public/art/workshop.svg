@@ -25,7 +25,6 @@
   <path d="M0 400 216 311H316L0 440ZM75 460 469 311H565L169 460ZM309 460 687 311H800L433 460Z" fill="url(#dark)"/>
   <ellipse cx="343" cy="359" rx="262" ry="28"/>
   <ellipse cx="531" cy="403" rx="207" ry="25"/>
-  <!-- Stems inside a tall terracotta amphora -->
   <path fill="none" stroke="#143f47" stroke-width="6" d="M283 185Q282 98 205 45M306 174Q304 109 400 74M285 151Q277 123 170 108M272 167Q288 133 310 5"/>
   <use xlink:href="#leaf" transform="translate(286 144) rotate(19)"/>
   <use xlink:href="#leaf" transform="translate(261 103) rotate(15) scale(1.2 1)"/>
@@ -43,7 +42,6 @@
   <path d="M228 148Q272 136 340 145L335 158Q269 166 233 159Z" fill="#b23e36"/>
   <path d="M205 224Q283 245 368 215M187 248Q288 274 385 239M192 291Q284 320 372 283" stroke="#ffe9b9" stroke-width="7" fill="none"/>
   <path d="M190 256Q274 279 385 246L381 267Q281 301 190 277Z" fill="#ffb740"/>
-  <!-- Cobalt glazed jug -->
   <path d="M589 200C675 153 707 286 608 290" stroke="#1446a4" stroke-width="28" fill="none"/>
   <path d="M594 200C675 166 680 286 608 290" stroke="#87b8de" stroke-width="6" fill="none"/>
   <path d="M455 127H590L586 178C584 218 665 230 610 351Q542 374 453 352C394 244 479 214 476 182Q476 145 455 127" fill="#214db5"/>
@@ -52,7 +50,6 @@
   <path d="M480 143 485 169 507 144 529 172 555 144 571 166 587 141M476 183Q528 194 586 181" fill="none" stroke="#ffedc2" stroke-width="7"/>
   <path d="M451 243Q458 217 485 202L490 206Q472 222 464 249M444 269 449 251 459 255 455 273Z" fill="#9dbdee"/>
   <path d="M435 274Q533 292 626 272M436 289Q531 307 626 287" fill="none" stroke="#ffcd55" stroke-width="6"/>
-  <!-- Painted bowl and fruit -->
   <ellipse cx="381" cy="405" rx="137" ry="18"/>
   <path d="M257 303Q365 280 507 301 462 339 257 303" fill="#b87542"/>
   <path d="M257 302Q260 363 332 392L326 402Q379 415 438 402L434 392Q501 370 507 301 412 321 257 302" fill="#fff0c5"/>

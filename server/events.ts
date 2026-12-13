@@ -99,7 +99,6 @@ export function events(db: Db, now: () => number) {
   })
 
   router.delete('/:id', admin, async (req, res) => {
-    // Keep the event for the booking history and reserve its unique code.
     const result = await events.updateOne(active(req.params.id), { $set: { archived: true } })
     if (!result.matchedCount) throw new AppError(404, 'Event not found.')
     res.json({ deleted: true })

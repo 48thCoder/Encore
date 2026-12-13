@@ -61,6 +61,47 @@ test('only the owner may cancel once and recover exactly their seats', async t =
   assert.equal((await mine())[0].status, 'cancelled')
 })
 
+test('adding seats reserves room for all confirmed tickets to be returned', async t => {
+  const { admin, path, request, book, cancel, seats } = await scenario(t)
+  const add = (quantity: number, status: number) =>
+    request('POST', path + '/add-seats', status, { seats: quantity }, admin)
+  await add(999_997, 200)
+  const first = await book(1)
+  const second = await book(2)
+  assert.match((await add(1, 400)).error, /seat limit/i)
+  assert.equal(await seats(), 999_997)
+  await cancel(first.id)
+  await add(1, 400)
+  await cancel(second.id)
+  assert.equal(await seats(), 1_000_000)
+})
+
+test('editing available seats counts confirmed tickets only and rejects the whole invalid edit', async t => {
+  const { admin, path, request, book, cancel, list, event, seats } = await scenario(t)
+  const first = await book(1)
+  const second = await book(2)
+  await cancel(first.id)
+  const rejected = await request('PUT', path, 400, { name: 'Wrong', seatsAvailable: 999_999 }, admin)
+  assert.match(rejected.error, /seat limit/i)
+  assert.deepEqual(await list(), [{ ...event, seatsAvailable: 1 }])
+  await request('PUT', path, 200, { seatsAvailable: 999_998 }, admin)
+  await cancel(second.id)
+  assert.equal(await seats(), 1_000_000)
+})
+
+test('concurrent additions cannot claim the same remaining capacity', async t => {
+  const { admin, path, url, book, cancel, seats } = await scenario(t)
+  const order = await book(2)
+  const add = () => fetch(url + path + '/add-seats', {
+    method: 'POST', headers: { Authorization: 'Bearer ' + admin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ seats: 499_999 })
+  })
+  const results = await Promise.all([add(), add()])
+  assert.deepEqual(results.map(r => r.status).sort(), [200, 400])
+  await cancel(order.id)
+  assert.equal(await seats(), 500_002)
+})
+
 test('at and after the event start neither booking nor cancellation is possible', async t => {
   const { clock, book, cancel, mine } = await scenario(t)
   clock.time = Date.parse(concert.startsAt) - 1

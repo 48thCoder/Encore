@@ -131,3 +131,48 @@ test('an open catalogue disables booking when the featured event starts', async 
   await expect(page.getByRole('article')).toHaveCount(1)
   await expect(page.getByRole('article')).toContainText('Off Script')
 })
+
+for (const seats of [1, 2]) {
+  const outcome = seats === 1 ? 'disables confirmation when sold out' : 'allows a smaller order on retry'
+  test('checkout refreshes after another buyer takes a seat and ' + outcome, async ({ page, request }) => {
+    const name = 'Checkout race ' + seats
+    const { insertedId: eventId } = await db.collection('events').insertOne({
+      name, eventCode: 'RACE-' + seats, venue: 'Delhi', category: 'Music',
+      startsAt: new Date(Date.now() + 30 * 86400000), pricePaise: 1200, seatsAvailable: seats
+    })
+    try {
+      await register(page, 'customer' + seats + '@example.org')
+      const card = page.getByRole('article').filter({ hasText: name })
+      await card.getByRole('button', { name: 'Book', exact: true }).click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toContainText(seats + ' left')
+      if (seats === 2) await button(page, 'Increase tickets').click()
+
+      const other = await request.post('/api/auth/register', {
+        data: { name: 'Another buyer', email: 'other' + seats + '@example.org', password: 'a demo password' }
+      })
+      expect(other.status()).toBe(201)
+      const purchase = await request.post('/api/events/' + eventId + '/book', {
+        headers: { Authorization: 'Bearer ' + (await other.json()).token }, data: { tickets: 1 }
+      })
+      expect(purchase.status()).toBe(201)
+
+      const confirm = button(page, 'Confirm booking')
+      await confirm.click()
+      await expect(dialog).toContainText(seats === 1 ? /0 left|sold out/i : '1 left')
+      await expect(confirm).toBeDisabled()
+      expect(await db.collection('bookings').countDocuments({ eventId })).toBe(1)
+      if (seats === 2) {
+        await button(page, 'Decrease tickets').click()
+        await expect(confirm).toBeEnabled()
+        await confirm.click()
+        await expect(dialog).toHaveCount(0)
+        expect(await db.collection('bookings').countDocuments({ eventId })).toBe(2)
+      }
+      expect((await db.collection('events').findOne({ _id: eventId }))?.seatsAvailable).toBe(0)
+    } finally {
+      await db.collection('bookings').deleteMany({ eventId })
+      await db.collection('events').deleteOne({ _id: eventId })
+    }
+  })
+}

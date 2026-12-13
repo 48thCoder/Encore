@@ -29,7 +29,6 @@ export function paise(value: unknown) {
   return Math.round(value * 100)
 }
 
-// Date-only bounds refer to full UTC days. Exact timestamps must include an offset.
 export function date(value: unknown, bound?: 'from' | 'to') {
   const raw = text(value, 'Date')
   const day = raw.slice(0, 10)
