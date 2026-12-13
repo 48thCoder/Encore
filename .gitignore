@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+tmp/
+*.sqlite*
+*.bundle
+.env*
+test-results/
+playwright-report/
+coverage/
+*.log
